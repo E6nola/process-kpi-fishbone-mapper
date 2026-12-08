@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>As-Is vs To-Be Process Efficiency &amp; Ishikawa Fishbone Studio</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2312263A'/%3E%3Cpath d='M5 16h19M11 9l4 7M16 9l4 7M11 23l4-7M16 23l4-7' stroke='%23FAF8F5' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpolygon points='24,11 29,16 24,21' fill='%2338BDF8'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-block">
+        <div class="brand-eyebrow">Business Process Reengineering (BPR) &amp; Root-Cause Studio</div>
+        <h1>As-Is vs. To-Be Process Efficiency &amp; Ishikawa Fishbone</h1>
+        <p class="subtitle">Quantify cycle-time compression, defect reduction, and annual labor savings alongside an interactive 6M Ishikawa root-cause diagram.</p>
+      </div>
+      <div class="topbar-actions">
+        <button id="btn-export-csv" class="btn btn-secondary" type="button">Export CSV</button>
+        <button id="btn-reset-demo" class="btn btn-ghost" type="button">Reset Demo</button>
+      </div>
+    </header>
+
+    <section class="kpi-grid" aria-label="Process Efficiency Scorecard">
+      <article class="kpi-card">
+        <span class="kpi-label">Cycle Time Reduction</span>
+        <strong id="kpi-cycle-reduction" class="kpi-value">0%</strong>
+        <span id="kpi-cycle-sub" class="kpi-sub">As-Is 0m &rarr; To-Be 0m</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Annual Hours Saved</span>
+        <strong id="kpi-hours-saved" class="kpi-value">0 hrs</strong>
+        <span id="kpi-hours-sub" class="kpi-sub">At 0 monthly runs</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Error Rate Delta</span>
+        <strong id="kpi-error-delta" class="kpi-value">0%</strong>
+        <span id="kpi-error-sub" class="kpi-sub">Avg defect reduction</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Active 6M Root Causes</span>
+        <strong id="kpi-active-causes" class="kpi-value">0</strong>
+        <span id="kpi-causes-sub" class="kpi-sub">Plotted on Fishbone SVG</span>
+      </article>
+    </section>
+
+    <section class="card fishbone-section" aria-label="Ishikawa 6M Fishbone Studio">
+      <div class="panel-header">
+        <div>
+          <h2>Interactive Ishikawa 6M Root-Cause Fishbone Diagram</h2>
+          <p class="panel-desc">Add or toggle 6M causal factors below to redraw the Fishbone diagram live.</p>
+        </div>
+        <div class="problem-head-edit">
+          <label for="problem-statement">Effect / Problem Head:</label>
+          <input id="problem-statement" class="input-control" type="text" value="Delayed Order-to-Cash & High Rework">
+        </div>
+      </div>
+
+      <div id="fishbone-svg-wrap" class="chart-wrap fishbone-wrap"></div>
+
+      <div class="fishbone-controls">
+        <form id="cause-form" class="cause-form">
+          <select id="cause-category" class="input-control" aria-label="6M Category">
+            <option value="Man">Man (People &amp; Skills)</option>
+            <option value="Machine">Machine (Systems &amp; IT)</option>
+            <option value="Method">Method (Workflow &amp; SOP)</option>
+            <option value="Material">Material (Data &amp; Inputs)</option>
+            <option value="Measurement">Measurement (KPIs &amp; Audit)</option>
+            <option value="Environment">Environment (Policy &amp; Org)</option>
+          </select>
+          <input id="cause-text" class="input-control cause-input" type="text" placeholder="Enter root-cause factor (e.g., Manual CSV re-entry)" required>
+          <button class="btn btn-primary" type="submit">+ Add 6M Cause</button>
+        </form>
+
+        <div id="cause-registry" class="cause-registry" aria-label="6M Causal Factors List"></div>
+      </div>
+    </section>
+
+    <section class="card process-section" aria-label="As-Is vs To-Be Process Editor">
+      <div class="panel-header">
+        <div>
+          <h2>As-Is vs. To-Be Business Process Step Editor</h2>
+          <p class="panel-desc">Edit cycle times (minutes) and error rates (%) per workflow stage to calculate BPR impact.</p>
+        </div>
+        <div class="volume-box">
+          <label for="monthly-volume">Monthly Volume (tx/mo):</label>
+          <input id="monthly-volume" class="input-control vol-input" type="number" min="10" max="100000" step="50" value="1200">
+        </div>
+      </div>
+
+      <div id="comparison-svg-wrap" class="chart-wrap comparison-wrap"></div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Process Step</th>
+              <th>As-Is Time (m)</th>
+              <th>To-Be Time (m)</th>
+              <th>As-Is Error %</th>
+              <th>To-Be Error %</th>
+              <th>Automation Lever</th>
+              <th>Hours Saved/Yr</th>
+              <th>Remove</th>
+            </tr>
+          </thead>
+          <tbody id="steps-tbody"></tbody>
+        </table>
+      </div>
+
+      <form id="step-form" class="add-step-form">
+        <input id="new-step-name" class="input-control" type="text" placeholder="New step name (e.g., E-Signature Dispatch)" required>
+        <input id="new-step-asis" class="input-control num-sm" type="number" min="1" max="1000" value="25" title="As-Is Time (min)" aria-label="As-Is Time minutes">
+        <input id="new-step-tobe" class="input-control num-sm" type="number" min="0" max="1000" value="3" title="To-Be Time (min)" aria-label="To-Be Time minutes">
+        <input id="new-step-asis-err" class="input-control num-sm" type="number" min="0" max="100" step="0.5" value="6" title="As-Is Error %" aria-label="As-Is Error percent">
+        <input id="new-step-tobe-err" class="input-control num-sm" type="number" min="0" max="100" step="0.5" value="0.5" title="To-Be Error %" aria-label="To-Be Error percent">
+        <input id="new-step-lever" class="input-control" type="text" placeholder="Automation lever" value="API Workflow Trigger">
+        <button class="btn btn-primary" type="submit">+ Add Step</button>
+      </form>
+    </section>
+
+    <footer class="app-footer">
+      <span>As-Is vs. To-Be Process KPI &amp; Ishikawa 6M Studio · Persisted via browser storage</span>
+      <span>Annual Hours Saved = ((As-Is min &minus; To-Be min) / 60) &times; Monthly Volume &times; 12</span>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
