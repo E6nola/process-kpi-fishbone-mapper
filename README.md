@@ -4,6 +4,14 @@
 
 An interactive Business Process Reengineering (BPR) and Quality Engineering studio combining **As-Is vs. To-Be** process step modeling with a live **Ishikawa 6M Fishbone** root-cause diagrammer.
 
+## Test one process change
+
+1. Set the problem head to “Order entry takes too long.” Add “Duplicate typing” under **Method** and locate the new cause on the diagram.
+2. Choose one process step. Record its current and proposed times, then reduce only the proposed time by one minute. Keep monthly volume fixed.
+3. Compare the two bars for that step and the annual hours saved. At 600 transactions per month, one minute saved per transaction adds `600 × 12 ÷ 60 = 120` hours per year.
+
+The diagram records a possible explanation. The time estimate comes from the step editor, so you can test the explanation against measured durations.
+
 ## Key Capabilities
 
 - **Live SVG Ishikawa 6M Fishbone Studio**: Add, toggle, or remove causal factors across `Man`, `Machine`, `Method`, `Material`, `Measurement`, and `Environment`, plus edit the Problem Head statement with instant SVG redraws.
