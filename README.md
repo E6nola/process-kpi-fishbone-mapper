@@ -6,28 +6,25 @@ An interactive Business Process Reengineering (BPR) and Quality Engineering stud
 
 ## Test one process change
 
-1. Set the problem head to “Order entry takes too long.” Add “Duplicate typing” under **Method** and locate the new cause on the diagram.
-2. Choose one process step. Record its current and proposed times, then reduce only the proposed time by one minute. Keep monthly volume fixed.
-3. Compare the two bars for that step and the annual hours saved. At 600 transactions per month, one minute saved per transaction adds `600 × 12 ÷ 60 = 120` hours per year.
+1. Set the **Effect / Problem Head** input to `Order entry takes too long.` Select **Method**, enter `Duplicate typing`, click **Add 6M Cause**, and locate the new branch on the Fishbone diagram.
+2. Set **Monthly Volume** to `600`, pick one stage in the **Process Step Ledger**, note its As-Is and To-Be durations, and lower only the To-Be time by one minute.
+3. Compare the paired step bars, proportional cycle composition tape, and **Annual Hours Saved** in the Efficiency Settlement drawer. At 600 transactions per month, one minute saved per transaction adds `600 x 12 / 60 = 120` hours per year.
 
-The diagram records a possible explanation. The time estimate comes from the step editor, so you can test the explanation against measured durations.
+The Fishbone diagram captures candidate root causes. Measured step durations in the ledger quantify the operational return of removing them.
 
 ## Key Capabilities
 
-- **Live SVG Ishikawa 6M Fishbone Studio**: Add, toggle, or remove causal factors across `Man`, `Machine`, `Method`, `Material`, `Measurement`, and `Environment`, plus edit the Problem Head statement with instant SVG redraws.
-- **As-Is vs. To-Be Process Step Editor**: Modify manual vs. automated cycle times (minutes), error rates (`%`), automation levers, and monthly transaction volume to quantify operational efficiency gains.
-- **Executive BPR Scorecard & Bar Chart**: Real-time calculation of cycle-time compression `%`, annual labor hours saved, average error-rate reduction, and side-by-side SVG step duration comparison.
-- **Persistence & Export**: Full `localStorage` persistence with Reset Demo and structured CSV export covering both workflow steps and 6M causes.
-
-## Information Systems Domain Context
-
-Bridges business process analysis and root-cause quality engineering: diagnosing systemic bottlenecks across people, IT systems, methods, data inputs, metrics, and operating environment before justifying automation investments with quantified annual hours saved.
+- **Benchmark Broadsheet & Proportional Tape**: Live cycle-time compression percentage, per-transaction time saved, defect-rate delta, automatic primary bottleneck detection, and a 3-segment proportional composition tape (Bottleneck Reclaimed, Other Stages Reclaimed, and To-Be Residual).
+- **Interactive SVG Ishikawa 6M Fishbone Studio**: Filter by 6M category (`Man`, `Machine`, `Method`, `Material`, `Measurement`, `Environment`), click diagram category headers or nodes directly to filter or spotlight the primary culprit, toggle or remove factors, and edit the Problem Head with instant vector redraws.
+- **Process Step Ledger & Scenario Presets**: Switch between three built-in BPR benchmarks (**Order-to-Cash**, **Hospital Discharge**, and **Procurement PO**), or edit cycle times, error rates, automation levers, monthly volume, and hourly labor rate inline.
+- **Persistence & Export**: Automatic `localStorage` persistence with scenario reset, structured CSV export (process steps, 6M factors, annual hours, and labor savings), standalone Ishikawa `.svg` download, and print-ready broadsheet styling.
 
 ## Tech Stack
 
-- Vanilla HTML5, CSS3, ES6+ JavaScript (zero external dependencies)
-- Inline SVG Fishbone & comparison charts in an editorial light theme (`#FAF8F5` / `#12263A` / `#16587B`)
+- Vanilla HTML5, CSS3, ES6+ JavaScript (zero runtime dependencies)
+- High-contrast editorial broadsheet UI (`Bodoni Moda` + `Jost`, `#FFFFFF` / `#ECEEE9` / `#0A0A0A` / `#F8D028`) with inline architectural SVGs
 
 ## Author
 
-**Muhammad Sultan Hafidz Herawan (E6nola)**
+**Muhammad Sultan Hafidz Herawan**
+S1 Sistem Informasi · Fakultas Teknologi Cerdas (FTC) · Universitas Dian Nuswantoro (UDINUS)
