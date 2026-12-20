@@ -3,126 +3,390 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>As-Is vs To-Be Process Efficiency &amp; Ishikawa Fishbone Studio</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2312263A'/%3E%3Cpath d='M5 16h19M11 9l4 7M16 9l4 7M11 23l4-7M16 23l4-7' stroke='%23FAF8F5' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpolygon points='24,11 29,16 24,21' fill='%2338BDF8'/%3E%3C/svg%3E">
+  <title>Process Efficiency &amp; Ishikawa 6M Fishbone Studio</title>
+  <meta name="description" content="As-Is vs. To-Be Business Process Reengineering benchmark, interactive 6M Ishikawa Fishbone diagrammer, and live process step ledger.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230A0A0A'/%3E%3Cpath d='M5 16h18M10 9l4 7M16 9l4 7M10 23l4-7M16 23l4-7' stroke='%23FFFFFF' stroke-width='1.8' stroke-linecap='square'/%3E%3Cpolygon points='23,11 29,16 23,21' fill='%23F8D028'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="app-shell">
-    <header class="topbar">
-      <div class="brand-block">
-        <div class="brand-eyebrow">Business Process Reengineering (BPR) &amp; Root-Cause Studio</div>
-        <h1>As-Is vs. To-Be Process Efficiency &amp; Ishikawa Fishbone</h1>
-        <p class="subtitle">Quantify cycle-time compression, defect reduction, and annual labor savings alongside an interactive 6M Ishikawa root-cause diagram.</p>
-      </div>
-      <div class="topbar-actions">
-        <button id="btn-export-csv" class="btn btn-secondary" type="button">Export CSV</button>
-        <button id="btn-reset-demo" class="btn btn-ghost" type="button">Reset Demo</button>
-      </div>
-    </header>
+  <a class="skip-link" href="#main-content">Skip to workspace</a>
 
-    <section class="kpi-grid" aria-label="Process Efficiency Scorecard">
-      <article class="kpi-card">
-        <span class="kpi-label">Cycle Time Reduction</span>
-        <strong id="kpi-cycle-reduction" class="kpi-value">0%</strong>
-        <span id="kpi-cycle-sub" class="kpi-sub">As-Is 0m &rarr; To-Be 0m</span>
-      </article>
-      <article class="kpi-card">
-        <span class="kpi-label">Annual Hours Saved</span>
-        <strong id="kpi-hours-saved" class="kpi-value">0 hrs</strong>
-        <span id="kpi-hours-sub" class="kpi-sub">At 0 monthly runs</span>
-      </article>
-      <article class="kpi-card">
-        <span class="kpi-label">Error Rate Delta</span>
-        <strong id="kpi-error-delta" class="kpi-value">0%</strong>
-        <span id="kpi-error-sub" class="kpi-sub">Avg defect reduction</span>
-      </article>
-      <article class="kpi-card">
-        <span class="kpi-label">Active 6M Root Causes</span>
-        <strong id="kpi-active-causes" class="kpi-value">0</strong>
-        <span id="kpi-causes-sub" class="kpi-sub">Plotted on Fishbone SVG</span>
-      </article>
-    </section>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="brand-mark" href="#benchmark" aria-label="Process Studio home">
+        <span class="wordmark">PR<span class="solar-o" aria-hidden="true"></span>CESS<span class="wordmark-sub"> STUDIO</span></span>
+      </a>
 
-    <section class="card fishbone-section" aria-label="Ishikawa 6M Fishbone Studio">
-      <div class="panel-header">
-        <div>
-          <h2>Interactive Ishikawa 6M Root-Cause Fishbone Diagram</h2>
-          <p class="panel-desc">Add or toggle 6M causal factors below to redraw the Fishbone diagram live.</p>
+      <nav class="masthead-nav" aria-label="Workspace sections">
+        <a class="nav-link" href="#benchmark">Benchmark</a>
+        <a class="nav-link" href="#fishbone-section">Ishikawa 6M</a>
+        <a class="nav-link" href="#process-ledger">Process Ledger</a>
+      </nav>
+
+      <div class="masthead-actions">
+        <button id="btn-export-svg" class="btn-hairline" type="button" aria-label="Download Ishikawa Fishbone SVG">
+          <svg class="icon-svg" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 4v12M7 11l5 5 5-5M4 20h16"/>
+          </svg>
+          <span>SVG</span>
+        </button>
+        <button id="btn-print-report" class="btn-hairline" type="button" aria-label="Print BPR broadsheet report">
+          <svg class="icon-svg" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7 8V4h10v4M5 17H4v-7h16v7h-1M7 14h10v6H7z"/>
+          </svg>
+          <span>Print</span>
+        </button>
+        <button id="btn-reset-demo" class="btn-hairline" type="button" aria-label="Reset scenario to default dataset">
+          <svg class="icon-svg" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 12a8 8 0 1 0 2.3-5.6L4 8.5M4 4v4.5h4.5"/>
+          </svg>
+          <span>Reset</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="phi-workspace">
+    <!-- 61.8% Daylight Broadsheet Primary Workspace -->
+    <div class="phi-primary">
+      <section id="benchmark" class="broadsheet-intro" aria-labelledby="page-title">
+        <div class="intro-top-row">
+          <h1 id="page-title" class="broadsheet-title">As-Is vs. To-Be Process Efficiency</h1>
+          <div class="scenario-bar" role="group" aria-label="Process benchmark scenarios">
+            <button class="scenario-pill is-active" type="button" data-scenario="o2c" aria-pressed="true">Order-to-Cash</button>
+            <button class="scenario-pill" type="button" data-scenario="discharge" aria-pressed="false">Hospital Discharge</button>
+            <button class="scenario-pill" type="button" data-scenario="procure" aria-pressed="false">Procurement PO</button>
+          </div>
         </div>
-        <div class="problem-head-edit">
-          <label for="problem-statement">Effect / Problem Head:</label>
-          <input id="problem-statement" class="input-control" type="text" value="Delayed Order-to-Cash & High Rework">
+        <p class="broadsheet-lead">Measure cycle-time compression, defect reduction, and labor capacity reclaimed across workflow stages alongside an interactive 6M Ishikawa root-cause diagram.</p>
+      </section>
+
+      <!-- Swiss Financial Broadsheet Hero KPI & Open Unboxed Metrics -->
+      <section class="benchmark-band" aria-label="Process Efficiency Benchmark">
+        <div class="margin-spine" aria-hidden="true">
+          <span class="sn-vertical-rl">BPR BENCHMARK · 6M</span>
         </div>
-      </div>
 
-      <div id="fishbone-svg-wrap" class="chart-wrap fishbone-wrap"></div>
+        <div class="benchmark-body">
+          <div class="hero-stat-row">
+            <div class="hero-figure-group">
+              <div class="hero-figure-stack">
+                <strong id="kpi-cycle-reduction" class="hero-monolith">0.0%</strong>
+                <span class="hero-caption">Cycle Time Reduction</span>
+              </div>
+              <span id="kpi-minutes-tag" class="vertical-delta-tag" aria-label="Minutes saved per transaction">
+                <span class="sn-vertical-rl">-0 MIN</span>
+              </span>
+            </div>
+          </div>
 
-      <div class="fishbone-controls">
-        <form id="cause-form" class="cause-form">
-          <select id="cause-category" class="input-control" aria-label="6M Category">
-            <option value="Man">Man (People &amp; Skills)</option>
-            <option value="Machine">Machine (Systems &amp; IT)</option>
-            <option value="Method">Method (Workflow &amp; SOP)</option>
-            <option value="Material">Material (Data &amp; Inputs)</option>
-            <option value="Measurement">Measurement (KPIs &amp; Audit)</option>
-            <option value="Environment">Environment (Policy &amp; Org)</option>
-          </select>
-          <input id="cause-text" class="input-control cause-input" type="text" placeholder="Enter root-cause factor (e.g., Manual CSV re-entry)" required>
-          <button class="btn btn-primary" type="submit">+ Add 6M Cause</button>
+          <div class="open-metrics">
+            <div class="open-metric">
+              <span class="metric-label">As-Is to To-Be Cycle</span>
+              <strong id="kpi-cycle-ratio" class="metric-value">0m / 0m</strong>
+              <span id="kpi-cycle-sub" class="metric-sub">0 workflow stages</span>
+            </div>
+            <div class="open-metric">
+              <span class="metric-label">Defect Rate Delta</span>
+              <strong id="kpi-error-delta" class="metric-value">0.0 pts</strong>
+              <span id="kpi-error-sub" class="metric-sub">0.0% to 0.0% avg error</span>
+            </div>
+            <div class="open-metric">
+              <span class="metric-label">Primary Bottleneck</span>
+              <strong id="kpi-bottleneck-time" class="metric-value">0 min</strong>
+              <span id="kpi-bottleneck-name" class="metric-sub">No stages logged</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Swiss Proportional As-Is vs. To-Be Composition Tape -->
+      <section class="tape-block" aria-labelledby="tape-heading">
+        <div class="tape-header">
+          <h2 id="tape-heading" class="section-heading section-heading--compact">As-Is Cycle Composition</h2>
+          <span id="tape-total-note" class="tape-ratio-note">100% Baseline = 0 min</span>
+        </div>
+
+        <div id="proportional-tape" class="proportional-tape" role="img" aria-label="Proportional breakdown of As-Is cycle time into bottleneck reclaimed, other steps reclaimed, and To-Be residual">
+          <div id="seg-bottleneck" class="tape-seg tape-seg--bottleneck" style="width: 34%;"></div>
+          <div id="seg-saved" class="tape-seg tape-seg--saved" style="width: 50%;"></div>
+          <div id="seg-residual" class="tape-seg tape-seg--residual" style="width: 16%;"></div>
+        </div>
+
+        <div class="tape-legend">
+          <div class="tape-legend-item">
+            <span class="swatch swatch--ink" aria-hidden="true"></span>
+            <div class="legend-copy">
+              <span class="legend-label">Bottleneck Reclaimed</span>
+              <span id="legend-bottleneck" class="legend-val">0m (0.0%)</span>
+            </div>
+          </div>
+          <div class="tape-legend-item">
+            <span class="swatch swatch--solar" aria-hidden="true"></span>
+            <div class="legend-copy">
+              <span class="legend-label">Other Stages Reclaimed</span>
+              <span id="legend-saved" class="legend-val">0m (0.0%)</span>
+            </div>
+          </div>
+          <div class="tape-legend-item">
+            <span class="swatch swatch--stone" aria-hidden="true"></span>
+            <div class="legend-copy">
+              <span class="legend-label">To-Be Residual Cycle</span>
+              <span id="legend-residual" class="legend-val">0m (0.0%)</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Daylight SVG Ishikawa 6M Fishbone Studio -->
+      <section id="fishbone-section" class="studio-section" aria-labelledby="fishbone-heading">
+        <div class="section-bar">
+          <div class="section-bar-copy">
+            <h2 id="fishbone-heading" class="section-heading">Ishikawa 6M Root-Cause Diagram</h2>
+            <p class="section-note">Click any 6M category header or root-cause node on the diagram to filter or spotlight the primary culprit.</p>
+          </div>
+          <div class="field-group problem-field">
+            <label class="field-label" for="problem-statement">Effect / Problem Head</label>
+            <input id="problem-statement" class="underline-input" type="text" maxlength="72" value="Delayed Order-to-Cash &amp; High Rework">
+          </div>
+        </div>
+
+        <div id="fishbone-svg-wrap" class="fishbone-stage"></div>
+
+        <div class="fishbone-meta-row">
+          <div class="fishbone-legend">
+            <span class="legend-chip"><span class="status-dot status-dot--solar" aria-hidden="true"></span> Primary Culprit / Active Filter</span>
+            <span class="legend-chip"><span class="status-dot status-dot--ink" aria-hidden="true"></span> Active 6M Factor</span>
+          </div>
+          <span class="mobile-scroll-cue">Scroll diagram horizontally</span>
+        </div>
+      </section>
+
+      <!-- Per-Step Comparison Chart & Open Hairline Process Ledger -->
+      <section id="process-ledger" class="studio-section" aria-labelledby="ledger-heading">
+        <div class="section-bar">
+          <div class="section-bar-copy">
+            <h2 id="ledger-heading" class="section-heading">Process Step Ledger</h2>
+            <p class="section-note">Edit cycle durations (minutes), error rates (%), and automation levers inline to recalculate operational impact.</p>
+          </div>
+
+          <div class="assumptions-strip">
+            <div class="field-group assumption-field">
+              <label class="field-label" for="monthly-volume">Monthly Volume (tx/mo)</label>
+              <input id="monthly-volume" class="underline-input underline-input--num" type="number" min="1" max="1000000" step="50" value="1200">
+            </div>
+            <div class="field-group assumption-field">
+              <label class="field-label" for="hourly-rate">Labor Rate (USD/hr)</label>
+              <input id="hourly-rate" class="underline-input underline-input--num" type="number" min="1" max="1000" step="5" value="45">
+            </div>
+          </div>
+        </div>
+
+        <div id="comparison-svg-wrap" class="comparison-stage"></div>
+
+        <div id="steps-empty-state" class="empty-band" hidden>
+          <div class="empty-band-copy">
+            <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+              <circle cx="18" cy="18" r="13" fill="none" stroke="#F8B828" stroke-width="6"/>
+            </svg>
+            <p>No process stages recorded. Add a stage below or restore the scenario baseline.</p>
+          </div>
+          <button id="btn-restore-steps" class="btn-ink" type="button">Restore Default Stages</button>
+        </div>
+
+        <div id="steps-table-wrap" class="table-scroll">
+          <table class="ledger-table">
+            <colgroup>
+              <col style="width: 48px;">
+              <col style="width: 28%;">
+              <col style="width: 64px;">
+              <col style="width: 64px;">
+              <col style="width: 64px;">
+              <col style="width: 64px;">
+              <col style="width: 22%;">
+              <col style="width: 82px;">
+              <col style="width: 40px;">
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col">No.</th>
+                <th scope="col">Process Step</th>
+                <th scope="col" class="col-num">As-Is</th>
+                <th scope="col" class="col-num">To-Be</th>
+                <th scope="col" class="col-num">Err A%</th>
+                <th scope="col" class="col-num">Err B%</th>
+                <th scope="col">Automation Lever</th>
+                <th scope="col" class="col-num">Saved/Yr</th>
+                <th scope="col"><span class="sr-only">Remove</span></th>
+              </tr>
+            </thead>
+            <tbody id="steps-tbody"></tbody>
+          </table>
+        </div>
+
+        <form id="step-form" class="add-step-form" novalidate>
+          <div class="add-step-row-top">
+            <div class="field-group">
+              <label class="field-label" for="new-step-name">New Process Stage</label>
+              <input id="new-step-name" class="underline-input" type="text" placeholder="e.g. E-Signature Dispatch" required>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="new-step-lever">Automation Lever</label>
+              <input id="new-step-lever" class="underline-input" type="text" placeholder="API Workflow Trigger" value="API Workflow Trigger">
+            </div>
+          </div>
+          <div class="add-step-row-bottom">
+            <div class="field-group">
+              <label class="field-label" for="new-step-asis">As-Is (min)</label>
+              <input id="new-step-asis" class="underline-input underline-input--num" type="number" min="0" max="10000" value="25">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="new-step-tobe">To-Be (min)</label>
+              <input id="new-step-tobe" class="underline-input underline-input--num" type="number" min="0" max="10000" value="3">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="new-step-asis-err">As-Is Err %</label>
+              <input id="new-step-asis-err" class="underline-input underline-input--num" type="number" min="0" max="100" step="0.5" value="6">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="new-step-tobe-err">To-Be Err %</label>
+              <input id="new-step-tobe-err" class="underline-input underline-input--num" type="number" min="0" max="100" step="0.5" value="0.5">
+            </div>
+            <button class="btn-ink" type="submit">
+              <svg class="icon-svg" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 5v14M5 12h14"/>
+              </svg>
+              <span>Add Step</span>
+            </button>
+          </div>
+          <p id="step-form-error" class="field-error" role="alert" aria-live="assertive"></p>
+        </form>
+      </section>
+    </div>
+
+    <!-- 38.2% Right Column: 6M Root-Cause Composer + Tri-Band Process Efficiency Settlement Drawer -->
+    <aside class="phi-secondary" aria-label="6M Root-Cause Studio and Efficiency Settlement">
+      <div class="cause-studio-top">
+        <div class="studio-top-header">
+          <h2 class="section-heading section-heading--compact">6M Root-Cause Studio</h2>
+          <span class="active-count-badge">
+            <span class="status-dot status-dot--solar" aria-hidden="true"></span>
+            <span id="kpi-active-causes">0</span>
+            <span id="kpi-causes-sub">active</span>
+          </span>
+        </div>
+
+        <div id="cat-disc-bar" class="cat-discs" role="group" aria-label="Filter root causes by 6M category">
+          <button class="cat-disc is-active" type="button" data-cat="All" aria-pressed="true" title="All 6M categories">ALL</button>
+          <button class="cat-disc" type="button" data-cat="Man" aria-pressed="false" title="Man: People and Skills">MAN</button>
+          <button class="cat-disc" type="button" data-cat="Machine" aria-pressed="false" title="Machine: Systems and IT">MAC</button>
+          <button class="cat-disc" type="button" data-cat="Method" aria-pressed="false" title="Method: Workflow and SOP">MTH</button>
+          <button class="cat-disc" type="button" data-cat="Material" aria-pressed="false" title="Material: Data and Inputs">MAT</button>
+          <button class="cat-disc" type="button" data-cat="Measurement" aria-pressed="false" title="Measurement: KPIs and Audit">MSR</button>
+          <button class="cat-disc" type="button" data-cat="Environment" aria-pressed="false" title="Environment: Policy and Org">ENV</button>
+        </div>
+
+        <form id="cause-form" class="cause-composer" novalidate>
+          <div class="composer-row">
+            <div class="field-group">
+              <label class="field-label" for="cause-category">6M Category</label>
+              <select id="cause-category" class="underline-select">
+                <option value="Man">Man (People)</option>
+                <option value="Machine">Machine (IT)</option>
+                <option value="Method">Method (SOP)</option>
+                <option value="Material">Material (Data)</option>
+                <option value="Measurement">Measurement</option>
+                <option value="Environment">Environment</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="cause-text">Root-Cause Factor</label>
+              <input id="cause-text" class="underline-input" type="text" placeholder="e.g. Manual CSV re-entry" maxlength="64" required>
+            </div>
+          </div>
+
+          <div class="composer-submit-row">
+            <p id="cause-form-error" class="field-error" role="alert" aria-live="assertive"></p>
+            <button class="btn-ink" type="submit">
+              <svg class="icon-svg" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 5v14M5 12h14"/>
+              </svg>
+              <span>Add 6M Cause</span>
+            </button>
+          </div>
         </form>
 
-        <div id="cause-registry" class="cause-registry" aria-label="6M Causal Factors List"></div>
-      </div>
-    </section>
-
-    <section class="card process-section" aria-label="As-Is vs To-Be Process Editor">
-      <div class="panel-header">
-        <div>
-          <h2>As-Is vs. To-Be Business Process Step Editor</h2>
-          <p class="panel-desc">Edit cycle times (minutes) and error rates (%) per workflow stage to calculate BPR impact.</p>
-        </div>
-        <div class="volume-box">
-          <label for="monthly-volume">Monthly Volume (tx/mo):</label>
-          <input id="monthly-volume" class="input-control vol-input" type="number" min="10" max="100000" step="50" value="1200">
-        </div>
+        <div id="cause-registry" class="cause-registry" aria-label="6M Causal Factors Registry"></div>
       </div>
 
-      <div id="comparison-svg-wrap" class="chart-wrap comparison-wrap"></div>
+      <!-- Tri-Band Process Efficiency Settlement Drawer -->
+      <div class="triband-dock">
+        <section class="settlement-slab" aria-label="Process Efficiency Settlement Summary">
+          <div class="settlement-head">
+            <span class="settlement-title">Efficiency Settlement</span>
+            <span class="settlement-status">
+              <span class="status-dot status-dot--solar" aria-hidden="true"></span>
+              <span id="settlement-scenario-label">Order-to-Cash</span>
+            </span>
+          </div>
 
-      <div class="table-wrap">
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th>Process Step</th>
-              <th>As-Is Time (m)</th>
-              <th>To-Be Time (m)</th>
-              <th>As-Is Error %</th>
-              <th>To-Be Error %</th>
-              <th>Automation Lever</th>
-              <th>Hours Saved/Yr</th>
-              <th>Remove</th>
-            </tr>
-          </thead>
-          <tbody id="steps-tbody"></tbody>
-        </table>
+          <dl class="settlement-rows">
+            <div class="settlement-row">
+              <dt>As-Is Baseline</dt>
+              <dd id="settle-asis">0 min / tx</dd>
+            </div>
+            <div class="settlement-row">
+              <dt>To-Be Target</dt>
+              <dd id="settle-tobe">0 min / tx</dd>
+            </div>
+            <div class="settlement-row">
+              <dt>Monthly Throughput</dt>
+              <dd id="settle-volume">0 tx / mo</dd>
+            </div>
+            <div class="settlement-row">
+              <dt>Est. Labor Savings / Yr</dt>
+              <dd id="settle-cost">$0</dd>
+            </div>
+          </dl>
+
+          <div class="settlement-total">
+            <div class="settlement-total-label">
+              <span>Annual Hours Saved</span>
+              <span id="kpi-hours-sub" class="settlement-total-sub">At 0 tx/month</span>
+            </div>
+            <strong id="kpi-hours-saved" class="settlement-total-value">0 hrs</strong>
+          </div>
+        </section>
+
+        <button id="btn-export-csv" class="cta-solar-slab" type="button">
+          <span>Export Process CSV</span>
+          <svg class="icon-svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7 17L17 7M9 7h8v8"/>
+          </svg>
+        </button>
       </div>
+    </aside>
+  </main>
 
-      <form id="step-form" class="add-step-form">
-        <input id="new-step-name" class="input-control" type="text" placeholder="New step name (e.g., E-Signature Dispatch)" required>
-        <input id="new-step-asis" class="input-control num-sm" type="number" min="1" max="1000" value="25" title="As-Is Time (min)" aria-label="As-Is Time minutes">
-        <input id="new-step-tobe" class="input-control num-sm" type="number" min="0" max="1000" value="3" title="To-Be Time (min)" aria-label="To-Be Time minutes">
-        <input id="new-step-asis-err" class="input-control num-sm" type="number" min="0" max="100" step="0.5" value="6" title="As-Is Error %" aria-label="As-Is Error percent">
-        <input id="new-step-tobe-err" class="input-control num-sm" type="number" min="0" max="100" step="0.5" value="0.5" title="To-Be Error %" aria-label="To-Be Error percent">
-        <input id="new-step-lever" class="input-control" type="text" placeholder="Automation lever" value="API Workflow Trigger">
-        <button class="btn btn-primary" type="submit">+ Add Step</button>
-      </form>
-    </section>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <span class="footer-title">Muhammad Sultan Hafidz Herawan</span>
+        <span class="footer-meta">S1 Sistem Informasi · Fakultas Teknologi Cerdas (FTC) · UDINUS</span>
+      </div>
+      <div class="footer-col">
+        <span class="footer-meta tabular">Annual Hours Saved = ((As-Is min - To-Be min) / 60) x Monthly Volume x 12</span>
+        <span class="footer-meta">Persisted locally in browser storage. Export CSV or standalone Ishikawa SVG anytime.</span>
+      </div>
+    </div>
+  </footer>
 
-    <footer class="app-footer">
-      <span>As-Is vs. To-Be Process KPI &amp; Ishikawa 6M Studio · Persisted via browser storage</span>
-      <span>Annual Hours Saved = ((As-Is min &minus; To-Be min) / 60) &times; Monthly Volume &times; 12</span>
-    </footer>
+  <div id="status-banner" class="status-banner" role="status" aria-live="polite">
+    <span class="status-dot status-dot--solar" aria-hidden="true"></span>
+    <span id="status-banner-text"></span>
   </div>
 
   <script src="app.js"></script>
