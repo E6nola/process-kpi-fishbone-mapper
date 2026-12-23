@@ -1,5 +1,8 @@
 # As-Is vs. To-Be Process Efficiency & Ishikawa Fishbone Studio
 
+![process-kpi-fishbone-mapper preview](assets/preview.png)
+
+
 **Live Demo:** [https://e6nola.github.io/process-kpi-fishbone-mapper/](https://e6nola.github.io/process-kpi-fishbone-mapper/)
 
 An interactive Business Process Reengineering (BPR) and Quality Engineering studio combining **As-Is vs. To-Be** process step modeling with a live **Ishikawa 6M Fishbone** root-cause diagrammer.
