@@ -347,17 +347,17 @@
       const isFocused = state.activeCategory === cat;
       const isDimmed = state.activeCategory !== "All" && !isFocused;
 
-      const ribColor = isDimmed ? "#C6C8C2" : "#0A0A0A";
+      const ribColor = isDimmed ? "#E8E8EC" : "#1D1D1F";
       const ribWidth = isFocused ? "2.2" : "1.4";
-      const headerFill = isFocused ? "#F8D028" : (isDimmed ? "#DFE1DD" : "#0A0A0A");
-      const headerText = isFocused ? "#0A0A0A" : (isDimmed ? "#636560" : "#FFFFFF");
-      const headerStroke = isFocused ? "#0A0A0A" : (isDimmed ? "#C6C8C2" : "#0A0A0A");
+      const headerFill = isFocused ? "#1D1D1F" : (isDimmed ? "#EFEFF2" : "#1D1D1F");
+      const headerText = isFocused ? "#1D1D1F" : (isDimmed ? "#6E6E73" : "#FFFFFF");
+      const headerStroke = isFocused ? "#1D1D1F" : (isDimmed ? "#E8E8EC" : "#1D1D1F");
 
       ribsSvg += `
         <line x1="${tipX}" y1="${tipY}" x2="${anchorX}" y2="${spineY}" stroke="${ribColor}" stroke-width="${ribWidth}"/>
         <g class="fishbone-cat-group" data-cat="${esc(cat)}" role="button" tabindex="0" aria-label="Filter ${esc(cat)} root causes (${allCatItems.length} active)">
           <rect x="${tipX - boxW / 2}" y="${boxY}" width="${boxW}" height="${boxH}" fill="${headerFill}" stroke="${headerStroke}" stroke-width="1"/>
-          <text x="${tipX}" y="${boxY + 19}" text-anchor="middle" font-family="'Jost', system-ui, sans-serif" font-size="11.5" font-weight="600" letter-spacing="1.4" fill="${headerText}">${esc(cat.toUpperCase())} · ${allCatItems.length}</text>
+          <text x="${tipX}" y="${boxY + 19}" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="11.5" font-weight="600" letter-spacing="1.4" fill="${headerText}">${esc(cat.toUpperCase())} · ${allCatItems.length}</text>
         </g>
       `;
 
@@ -365,7 +365,7 @@
         const midX = (tipX + anchorX) / 2;
         const midY = (tipY + spineY) / 2;
         ribsSvg += `
-          <text x="${(midX - 12).toFixed(1)}" y="${(midY + 4).toFixed(1)}" text-anchor="end" font-family="'Jost', system-ui, sans-serif" font-size="12" font-style="italic" fill="#636560">No active factors</text>
+          <text x="${(midX - 12).toFixed(1)}" y="${(midY + 4).toFixed(1)}" text-anchor="end" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="12" font-style="italic" fill="#6E6E73">No active factors</text>
         `;
         return;
       }
@@ -378,21 +378,21 @@
         const label = item.text.length > 26 ? `${item.text.slice(0, 24)}...` : item.text;
         const subX = bx - 170;
 
-        const twigStroke = isPrimary ? "#0A0A0A" : (isDimmed ? "#C6C8C2" : "#636560");
+        const twigStroke = isPrimary ? "#1D1D1F" : (isDimmed ? "#E8E8EC" : "#6E6E73");
         const twigWidth = isPrimary ? "1.7" : "1";
-        const textFill = isDimmed ? "#636560" : "#0A0A0A";
+        const textFill = isDimmed ? "#6E6E73" : "#1D1D1F";
         const textWeight = isPrimary ? "600" : "400";
 
         const nodeMarkup = isPrimary
-          ? `<circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="8.5" fill="none" stroke="#F8B828" stroke-width="2.4"/>
-             <circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="4.4" fill="#F8D028" stroke="#0A0A0A" stroke-width="1.3"/>`
-          : `<circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="3.4" fill="${isDimmed ? "#C6C8C2" : "#0A0A0A"}"/>`;
+          ? `<circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="8.5" fill="none" stroke="#6E6E73" stroke-width="2.4"/>
+             <circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="4.4" fill="#1D1D1F" stroke="#1D1D1F" stroke-width="1.3"/>`
+          : `<circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="3.4" fill="${isDimmed ? "#E8E8EC" : "#1D1D1F"}"/>`;
 
         ribsSvg += `
           <g class="fishbone-cause-node" data-id="${esc(item.id)}" role="button" tabindex="0" aria-label="Spotlight root cause: ${esc(item.text)}">
             <line x1="${subX.toFixed(1)}" y1="${by.toFixed(1)}" x2="${bx.toFixed(1)}" y2="${by.toFixed(1)}" stroke="${twigStroke}" stroke-width="${twigWidth}"/>
             ${nodeMarkup}
-            <text x="${(bx - 12).toFixed(1)}" y="${(by - 6).toFixed(1)}" text-anchor="end" font-family="'Jost', system-ui, sans-serif" font-size="12.5" font-weight="${textWeight}" fill="${textFill}">${esc(label)}</text>
+            <text x="${(bx - 12).toFixed(1)}" y="${(by - 6).toFixed(1)}" text-anchor="end" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="12.5" font-weight="${textWeight}" fill="${textFill}">${esc(label)}</text>
           </g>
         `;
       });
@@ -400,7 +400,7 @@
       if (overflowCount > 0) {
         const badgeY = isTop ? spineY - 12 : spineY + 20;
         ribsSvg += `
-          <text x="${(anchorX - 10).toFixed(1)}" y="${badgeY}" text-anchor="end" font-family="'Jost', system-ui, sans-serif" font-size="11" font-weight="600" fill="#636560">+${overflowCount} more</text>
+          <text x="${(anchorX - 10).toFixed(1)}" y="${badgeY}" text-anchor="end" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="11" font-weight="600" fill="#6E6E73">+${overflowCount} more</text>
         `;
       }
     };
@@ -416,19 +416,19 @@
     const textStartY = spineY - ((headLines.length - 1) * 17) / 2 + 13;
 
     const headTextSvg = headLines.map((ln, idx) =>
-      `<text x="${headBoxX + headBoxW / 2}" y="${textStartY + idx * 18}" text-anchor="middle" font-family="'Jost', system-ui, sans-serif" font-size="13" font-weight="600" fill="#0A0A0A">${esc(ln)}</text>`
+      `<text x="${headBoxX + headBoxW / 2}" y="${textStartY + idx * 18}" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="13" font-weight="600" fill="#1D1D1F">${esc(ln)}</text>`
     ).join("");
 
     wrap.innerHTML = `
       <svg id="fishbone-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="Ishikawa 6M Fishbone Root-Cause Diagram for ${esc(state.problemStatement)}">
-        <rect x="0" y="0" width="${width}" height="${height}" fill="#ECEEE9"/>
-        <line x1="${spineStartX}" y1="${spineY}" x2="${headX}" y2="${spineY}" stroke="#0A0A0A" stroke-width="2.4"/>
-        <circle cx="${spineStartX}" cy="${spineY}" r="3.8" fill="#0A0A0A"/>
-        <polygon points="${headX - 10},${spineY - 6} ${headX + 4},${spineY} ${headX - 10},${spineY + 6}" fill="#0A0A0A"/>
+        <rect x="0" y="0" width="${width}" height="${height}" fill="#F5F5F7"/>
+        <line x1="${spineStartX}" y1="${spineY}" x2="${headX}" y2="${spineY}" stroke="#1D1D1F" stroke-width="2.4"/>
+        <circle cx="${spineStartX}" cy="${spineY}" r="3.8" fill="#1D1D1F"/>
+        <polygon points="${headX - 10},${spineY - 6} ${headX + 4},${spineY} ${headX - 10},${spineY + 6}" fill="#1D1D1F"/>
         ${ribsSvg}
-        <rect x="${headBoxX}" y="${headBoxY}" width="${headBoxW}" height="${headBoxH}" fill="#F8D028" stroke="#0A0A0A" stroke-width="1.5"/>
-        <text x="${headBoxX + headBoxW / 2}" y="${headBoxY + 21}" text-anchor="middle" font-family="'Jost', system-ui, sans-serif" font-size="10" font-weight="600" letter-spacing="1.8" fill="#0A0A0A">EFFECT</text>
-        <line x1="${headBoxX + 22}" y1="${headBoxY + 28}" x2="${headBoxX + headBoxW - 22}" y2="${headBoxY + 28}" stroke="#0A0A0A" stroke-width="1"/>
+        <rect x="${headBoxX}" y="${headBoxY}" width="${headBoxW}" height="${headBoxH}" fill="#1D1D1F" stroke="#1D1D1F" stroke-width="1.5"/>
+        <text x="${headBoxX + headBoxW / 2}" y="${headBoxY + 21}" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="10" font-weight="600" letter-spacing="1.8" fill="#1D1D1F">EFFECT</text>
+        <line x1="${headBoxX + 22}" y1="${headBoxY + 28}" x2="${headBoxX + headBoxW - 22}" y2="${headBoxY + 28}" stroke="#1D1D1F" stroke-width="1"/>
         ${headTextSvg}
       </svg>
     `;
@@ -528,25 +528,25 @@
       const label = s.name.length > 26 ? `${s.name.slice(0, 24)}...` : s.name;
 
       return `
-        <line x1="0" y1="${y - 4}" x2="${width}" y2="${y - 4}" stroke="#C6C8C2" stroke-width="1"/>
-        ${isBottle ? `<circle cx="10" cy="${y + 18}" r="4" fill="#F8D028" stroke="#0A0A0A" stroke-width="1"/>` : ""}
-        <text x="24" y="${y + 22}" font-family="'Bodoni Moda', Georgia, serif" font-size="13" font-weight="500" fill="#0A0A0A">${ord}</text>
-        <text x="48" y="${y + 22}" font-family="'Jost', system-ui, sans-serif" font-size="12" font-weight="${isBottle ? "600" : "400"}" fill="#0A0A0A">${esc(label)}</text>
-        <rect x="${labelW}" y="${y + 4}" width="${wAsIs.toFixed(1)}" height="11" fill="#0A0A0A"/>
-        <text x="${(labelW + wAsIs + 8).toFixed(1)}" y="${y + 13}" font-family="'Jost', system-ui, sans-serif" font-size="11" font-weight="500" fill="#0A0A0A">${asIsVal}m</text>
-        <rect x="${labelW}" y="${y + 19}" width="${wToBe.toFixed(1)}" height="11" fill="#F8D028" stroke="#0A0A0A" stroke-width="1"/>
-        <text x="${(labelW + wToBe + 8).toFixed(1)}" y="${y + 28}" font-family="'Jost', system-ui, sans-serif" font-size="11" font-weight="600" fill="#636560">${toBeVal}m</text>
-        <text x="${width - 6}" y="${y + 22}" text-anchor="end" font-family="'Jost', system-ui, sans-serif" font-size="12" font-weight="600" fill="${delta < 0 ? "#C81E1E" : "#0A0A0A"}">${deltaStr}</text>
+        <line x1="0" y1="${y - 4}" x2="${width}" y2="${y - 4}" stroke="#E8E8EC" stroke-width="1"/>
+        ${isBottle ? `<circle cx="10" cy="${y + 18}" r="4" fill="#1D1D1F" stroke="#1D1D1F" stroke-width="1"/>` : ""}
+        <text x="24" y="${y + 22}" font-family="'Newsreader', Georgia, serif" font-size="13" font-weight="500" fill="#1D1D1F">${ord}</text>
+        <text x="48" y="${y + 22}" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="12" font-weight="${isBottle ? "600" : "400"}" fill="#1D1D1F">${esc(label)}</text>
+        <rect x="${labelW}" y="${y + 4}" width="${wAsIs.toFixed(1)}" height="11" fill="#1D1D1F"/>
+        <text x="${(labelW + wAsIs + 8).toFixed(1)}" y="${y + 13}" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="11" font-weight="500" fill="#1D1D1F">${asIsVal}m</text>
+        <rect x="${labelW}" y="${y + 19}" width="${wToBe.toFixed(1)}" height="11" fill="#1D1D1F" stroke="#1D1D1F" stroke-width="1"/>
+        <text x="${(labelW + wToBe + 8).toFixed(1)}" y="${y + 28}" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="11" font-weight="600" fill="#6E6E73">${toBeVal}m</text>
+        <text x="${width - 6}" y="${y + 22}" text-anchor="end" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="12" font-weight="600" fill="${delta < 0 ? "#C81E1E" : "#1D1D1F"}">${deltaStr}</text>
       `;
     }).join("");
 
     wrap.innerHTML = `
       <svg viewBox="0 0 ${width} ${height}" role="img" aria-label="As-Is versus To-Be Cycle Time Comparison Chart per process stage">
-        <rect x="${labelW}" y="8" width="12" height="10" fill="#0A0A0A"/>
-        <text x="${labelW + 18}" y="17" font-family="'Jost', system-ui, sans-serif" font-size="11" font-weight="600" letter-spacing="1.2" fill="#0A0A0A">AS-IS MANUAL (MIN)</text>
-        <rect x="${labelW + 176}" y="8" width="12" height="10" fill="#F8D028" stroke="#0A0A0A" stroke-width="1"/>
-        <text x="${labelW + 194}" y="17" font-family="'Jost', system-ui, sans-serif" font-size="11" font-weight="600" letter-spacing="1.2" fill="#0A0A0A">TO-BE TARGET (MIN)</text>
-        <text x="${width - 6}" y="17" text-anchor="end" font-family="'Jost', system-ui, sans-serif" font-size="10.5" font-weight="600" letter-spacing="1.2" fill="#636560">DELTA / TX</text>
+        <rect x="${labelW}" y="8" width="12" height="10" fill="#1D1D1F"/>
+        <text x="${labelW + 18}" y="17" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="11" font-weight="600" letter-spacing="1.2" fill="#1D1D1F">AS-IS MANUAL (MIN)</text>
+        <rect x="${labelW + 176}" y="8" width="12" height="10" fill="#1D1D1F" stroke="#1D1D1F" stroke-width="1"/>
+        <text x="${labelW + 194}" y="17" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="11" font-weight="600" letter-spacing="1.2" fill="#1D1D1F">TO-BE TARGET (MIN)</text>
+        <text x="${width - 6}" y="17" text-anchor="end" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="10.5" font-weight="600" letter-spacing="1.2" fill="#6E6E73">DELTA / TX</text>
         ${rowsSvg}
       </svg>
     `;

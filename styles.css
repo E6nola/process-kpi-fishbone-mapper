@@ -1,28 +1,22 @@
-/* ==========================================================================
-   SOLAR NOIR v1.0 - Process KPI & Ishikawa 6M Studio
-   Palette: Sunburst Yellow (#F8D028) | Pure White (#FFFFFF) | Ink (#0A0A0A)
-            Stone Mist (#DFE1DD) | Soft Stone (#ECEEE9) | Hairline (#C6C8C2)
-   ========================================================================== */
-
 :root {
-  --sn-solar: #F8D028;
-  --sn-solar-ring: #F8B828;
+  --sn-solar: #1D1D1F;
+  --sn-solar-ring: #EAEAEF;
   --sn-white: #FFFFFF;
-  --sn-ink: #0A0A0A;
-  --sn-stone: #DFE1DD;
-  --sn-stone-soft: #ECEEE9;
-  --sn-hairline: #C6C8C2;
-  --sn-muted: #636560;
-  --sn-dark-surface: #141414;
-  --sn-dark-border: #262626;
-  --sn-dark-muted: #9A9C96;
-  --sn-destructive-light: #C81E1E;
+  --sn-ink: #1D1D1F;
+  --sn-stone: #EFEFF2;
+  --sn-stone-soft: #F5F5F7;
+  --sn-hairline: #E8E8EC;
+  --sn-muted: #6E6E73;
+  --sn-dark-surface: #2C2C2E;
+  --sn-dark-border: #3A3A3C;
+  --sn-dark-muted: #A1A1A6;
+  --sn-destructive-light: #D92D20;
   --sn-destructive-noir: #F87171;
 
-  --font-display: "Bodoni Moda", "Didot", "Bodoni MT", Georgia, serif;
-  --font-ui: "Jost", "Futura", system-ui, -apple-system, sans-serif;
+  --font-display: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-ui: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
-  --radius-sharp: 0px;
+  Npx;
   --radius-sheet-top: 24px 24px 0 0;
   --radius-pill: 9999px;
 
@@ -69,11 +63,10 @@ body {
 }
 
 ::selection {
-  background: var(--sn-solar);
-  color: var(--sn-ink);
+  background: #1D1D1F;
+  color: #FFFFFF;
 }
 
-/* Hairline Scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -117,7 +110,6 @@ body {
   white-space: nowrap;
 }
 
-/* Global Interactive Rules & Tactile Press */
 a[href],
 button:not([disabled]),
 select:not([disabled]),
@@ -149,7 +141,6 @@ a[href]:active {
   transition: transform var(--duration-press) var(--ease-editorial);
 }
 
-/* Hairline Inline SVG Icons */
 .icon-svg {
   display: inline-block;
   flex-shrink: 0;
@@ -161,16 +152,16 @@ a[href]:active {
   stroke-linejoin: miter;
 }
 
-/* Status Dots & Solar Wordmark Circle */
 .solar-o {
   display: inline-block;
   width: 0.72em;
   height: 0.72em;
   border-radius: var(--radius-pill);
-  background: var(--sn-solar);
+  background: #1D1D1F;
   vertical-align: -0.04em;
   margin: 0 0.04em;
-}
+
+  color: #FFFFFF;}
 
 .status-dot {
   display: inline-block;
@@ -181,8 +172,9 @@ a[href]:active {
 }
 
 .status-dot--solar {
-  background: var(--sn-solar);
-}
+  background: #1D1D1F;
+
+  color: #FFFFFF;}
 
 .status-dot--ink {
   background: var(--sn-ink);
@@ -192,7 +184,6 @@ a[href]:active {
   background: var(--sn-white);
 }
 
-/* Skip Link */
 .skip-link {
   position: absolute;
   left: -9999px;
@@ -201,7 +192,7 @@ a[href]:active {
   color: var(--sn-white);
   padding: 8px 16px;
   font-size: 0.75rem;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.01em;
   text-transform: uppercase;
   text-decoration: none;
   z-index: 100;
@@ -211,9 +202,6 @@ a[href]:active {
   left: 16px;
 }
 
-/* ==========================================================================
-   1. Sticky Hairline Masthead (64px)
-   ========================================================================== */
 .masthead {
   position: sticky;
   top: 0;
@@ -294,14 +282,14 @@ a[href]:active {
   background: var(--sn-white);
   color: var(--sn-ink);
   border: 1px solid var(--sn-hairline);
-  border-radius: var(--radius-sharp);
+  border-radius: 9999px;
   min-height: 40px;
   padding: 8px 16px;
   font-family: var(--font-ui);
   font-size: 0.75rem;
   font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.01em;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -314,7 +302,7 @@ a[href]:active {
 }
 
 .btn-hairline:hover {
-  border-color: var(--sn-ink);
+  border-color: #E8E8EC;
   background: var(--sn-stone-soft);
 }
 
@@ -322,15 +310,15 @@ a[href]:active {
   appearance: none;
   background: var(--sn-ink);
   color: var(--sn-white);
-  border: 1px solid var(--sn-ink);
-  border-radius: var(--radius-sharp);
+  border: 1px solid #E8E8EC;
+  border-radius: 9999px;
   min-height: 44px;
   padding: 8px 24px;
   font-family: var(--font-ui);
   font-size: 0.75rem;
   font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.01em;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -342,9 +330,9 @@ a[href]:active {
 }
 
 .btn-ink:hover {
-  background: var(--sn-solar);
-  color: var(--sn-ink);
-  border-color: var(--sn-ink);
+  background: #1D1D1F;
+  color: #FFFFFF;
+  border-color: #E8E8EC;
 }
 
 .btn-ghost-danger {
@@ -352,7 +340,7 @@ a[href]:active {
   background: transparent;
   color: var(--sn-muted);
   border: 1px solid transparent;
-  border-radius: var(--radius-sharp);
+  border-radius: 9999px;
   min-width: 36px;
   min-height: 36px;
   padding: 4px;
@@ -368,9 +356,6 @@ a[href]:active {
   border-color: var(--sn-destructive-light);
 }
 
-/* ==========================================================================
-   2. Golden Symmetry Phi Workspace (61.8% : 38.2% = 890px : 550px)
-   ========================================================================== */
 .phi-workspace {
   max-width: 1440px;
   width: 100%;
@@ -405,9 +390,6 @@ a[href]:active {
   overflow: hidden;
 }
 
-/* ==========================================================================
-   3. Broadsheet Hero & Scenario Presets (Zero Kickers)
-   ========================================================================== */
 .broadsheet-intro {
   display: flex;
   flex-direction: column;
@@ -469,21 +451,18 @@ a[href]:active {
 }
 
 .scenario-pill:hover {
-  border-color: var(--sn-ink);
+  border-color: #E8E8EC;
   color: var(--sn-ink);
 }
 
 .scenario-pill.is-active {
   background: var(--sn-ink);
   color: var(--sn-white);
-  border-color: var(--sn-ink);
+  border-color: #E8E8EC;
 }
 
-/* ==========================================================================
-   4. Swiss Financial Broadsheet Hero KPI & Open Metrics (Zero Boxed Cards)
-   ========================================================================== */
 .benchmark-band {
-  border-top: 1px solid var(--sn-ink);
+  border-top: 1px solid #E8E8EC;
   border-bottom: 1px solid var(--sn-hairline);
   padding: var(--space-3) 0;
   display: grid;
@@ -554,9 +533,9 @@ a[href]:active {
 }
 
 .vertical-delta-tag {
-  background: var(--sn-solar);
-  color: var(--sn-ink);
-  border-radius: var(--radius-sharp);
+  background: #1D1D1F;
+  color: #FFFFFF;
+  border-radius: 9999px;
   padding: 8px 6px;
   display: inline-flex;
   align-items: center;
@@ -614,9 +593,6 @@ a[href]:active {
   overflow-wrap: break-word;
 }
 
-/* ==========================================================================
-   5. Swiss Proportional As-Is vs. To-Be Composition Tape (0px Sharp)
-   ========================================================================== */
 .tape-block {
   min-width: 0;
   max-width: 100%;
@@ -663,7 +639,7 @@ a[href]:active {
   height: 44px;
   border-radius: var(--radius-sharp);
   overflow: hidden;
-  border: 1px solid var(--sn-ink);
+  border: 1px solid #E8E8EC;
   background: var(--sn-stone-soft);
 }
 
@@ -690,8 +666,8 @@ a[href]:active {
 }
 
 .tape-seg--saved {
-  background: var(--sn-solar);
-  color: var(--sn-ink);
+  background: #D2D2D7;
+  color: #1D1D1F;
 }
 
 .tape-seg--residual {
@@ -725,9 +701,10 @@ a[href]:active {
 }
 
 .swatch--solar {
-  background: var(--sn-solar);
-  border: 1px solid var(--sn-ink);
-}
+  background: #1D1D1F;
+  border: 1px solid #E8E8EC;
+
+  color: #FFFFFF;}
 
 .swatch--stone {
   background: var(--sn-stone);
@@ -755,9 +732,6 @@ a[href]:active {
   font-variant-numeric: tabular-nums;
 }
 
-/* ==========================================================================
-   6. Architectural Underline Inputs
-   ========================================================================== */
 .field-group {
   display: flex;
   flex-direction: column;
@@ -783,7 +757,7 @@ a[href]:active {
   color: var(--sn-ink);
   border: 0;
   border-bottom: 1px solid var(--sn-hairline);
-  border-radius: var(--radius-sharp);
+  border-radius: 16px;
   font-family: var(--font-ui);
   font-size: 1rem;
   line-height: 1.4;
@@ -829,9 +803,6 @@ a[href]:active {
   display: none;
 }
 
-/* ==========================================================================
-   7. Daylight Ishikawa 6M Fishbone Studio (#ECEEE9 Sharp 0px Canvas)
-   ========================================================================== */
 .studio-section {
   min-width: 0;
   max-width: 100%;
@@ -874,7 +845,7 @@ a[href]:active {
   position: relative;
   background: var(--sn-stone-soft);
   border: 1px solid var(--sn-hairline);
-  border-radius: var(--radius-sharp);
+  border-radius: 9999px;
   padding: var(--space-2);
   width: 100%;
   max-width: 100%;
@@ -932,9 +903,6 @@ a[href]:active {
   color: var(--sn-muted);
 }
 
-/* ==========================================================================
-   8. Per-Step Comparison SVG & Open Hairline Process Ledger
-   ========================================================================== */
 .assumptions-strip {
   display: flex;
   align-items: flex-end;
@@ -950,7 +918,7 @@ a[href]:active {
   position: relative;
   background: var(--sn-stone-soft);
   border: 1px solid var(--sn-hairline);
-  border-radius: var(--radius-sharp);
+  border-radius: 9999px;
   padding: var(--space-2) var(--space-3);
   width: 100%;
   max-width: 100%;
@@ -977,7 +945,6 @@ a[href]:active {
   -webkit-overflow-scrolling: touch;
 }
 
-/* Open Horizontal Hairline Table (Zero Outer Boxed Border) */
 .ledger-table {
   width: 100%;
   border-collapse: collapse;
@@ -993,8 +960,8 @@ a[href]:active {
   letter-spacing: 0.12em;
   color: var(--sn-muted);
   padding: 12px 6px;
-  border-top: 1px solid var(--sn-ink);
-  border-bottom: 1px solid var(--sn-ink);
+  border-top: 1px solid #E8E8EC;
+  border-bottom: 1px solid #E8E8EC;
   white-space: nowrap;
 }
 
@@ -1044,12 +1011,12 @@ a[href]:active {
   display: inline-block;
   margin-top: 4px;
   padding: 2px 6px;
-  background: var(--sn-solar);
-  color: var(--sn-ink);
-  border-radius: var(--radius-sharp);
+  background: #1D1D1F;
+  color: #FFFFFF;
+  border-radius: 9999px;
   font-size: 0.625rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.01em;
   text-transform: uppercase;
 }
 
@@ -1062,7 +1029,7 @@ a[href]:active {
   color: var(--sn-ink);
   border: 0;
   border-bottom: 1px solid transparent;
-  border-radius: var(--radius-sharp);
+  border-radius: 16px;
   font-family: var(--font-ui);
   font-size: 0.9375rem;
   transition: border-color var(--duration-snap) var(--ease-editorial);
@@ -1095,7 +1062,6 @@ a[href]:active {
   color: var(--sn-destructive-light);
 }
 
-/* Inline Add Step Composer */
 .add-step-form {
   min-width: 0;
   max-width: 100%;
@@ -1120,7 +1086,6 @@ a[href]:active {
   align-items: end;
 }
 
-/* Empty State Architectural Band */
 .empty-band {
   background: var(--sn-stone);
   padding: var(--space-4);
@@ -1145,9 +1110,6 @@ a[href]:active {
   color: var(--sn-ink);
 }
 
-/* ==========================================================================
-   9. Right 38.2% Column: 6M Root-Cause Studio + Tri-Band Settlement Drawer
-   ========================================================================== */
 .cause-studio-top {
   padding: var(--space-3) var(--space-4) var(--space-2);
   display: flex;
@@ -1169,7 +1131,7 @@ a[href]:active {
   font-size: 0.75rem;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.01em;
   color: var(--sn-ink);
   font-variant-numeric: tabular-nums;
   display: inline-flex;
@@ -1177,7 +1139,6 @@ a[href]:active {
   gap: 8px;
 }
 
-/* Circular 6M Category Discs (Primespot S/M/L & Broadsheet Q1/Q2 Grammar) */
 .cat-discs {
   display: flex;
   align-items: center;
@@ -1209,17 +1170,16 @@ a[href]:active {
 }
 
 .cat-disc:hover {
-  border-color: var(--sn-ink);
+  border-color: #E8E8EC;
   color: var(--sn-ink);
 }
 
 .cat-disc.is-active {
   background: var(--sn-ink);
   color: var(--sn-white);
-  border-color: var(--sn-ink);
+  border-color: #E8E8EC;
 }
 
-/* Underline Cause Composer */
 .cause-composer {
   display: flex;
   flex-direction: column;
@@ -1245,7 +1205,6 @@ a[href]:active {
   width: 100%;
 }
 
-/* Scrollable Hairline Root-Cause Registry */
 .cause-registry {
   flex: 1 1 auto;
   min-height: 120px;
@@ -1290,8 +1249,8 @@ a[href]:active {
   appearance: none;
   width: 18px;
   height: 18px;
-  border: 1px solid var(--sn-ink);
-  border-radius: var(--radius-sharp);
+  border: 1px solid #E8E8EC;
+  border-radius: 9999px;
   background: var(--sn-white);
   flex-shrink: 0;
   position: relative;
@@ -1310,7 +1269,7 @@ a[href]:active {
   top: 2px;
   width: 5px;
   height: 10px;
-  border: solid var(--sn-solar);
+  border: solid #E8E8EC;
   border-width: 0 2px 2px 0;
   transform: rotate(45deg);
 }
@@ -1360,14 +1319,14 @@ a[href]:active {
 }
 
 .btn-spotlight:hover {
-  border-color: var(--sn-ink);
+  border-color: #E8E8EC;
   color: var(--sn-ink);
 }
 
 .btn-spotlight.is-primary {
-  background: var(--sn-solar);
-  border-color: var(--sn-ink);
-  color: var(--sn-ink);
+  background: #1D1D1F;
+  border-color: #E8E8EC;
+  color: #FFFFFF;
 }
 
 .cause-empty {
@@ -1377,10 +1336,6 @@ a[href]:active {
   font-size: 0.9375rem;
 }
 
-/* ==========================================================================
-   10. Signature Tri-Band Process Efficiency Settlement Drawer
-       Ink Black (#0A0A0A) [24,24,0,0] -> Full-Width Solar (#F8D028) CTA
-   ========================================================================== */
 .triband-dock {
   flex-shrink: 0;
   display: flex;
@@ -1400,7 +1355,7 @@ a[href]:active {
 
 .settlement-slab button:focus-visible,
 .settlement-slab a:focus-visible {
-  outline-color: var(--sn-solar);
+  outline-color: #FFFFFF;
 }
 
 .settlement-head {
@@ -1495,7 +1450,7 @@ a[href]:active {
   font-weight: 600;
   font-optical-sizing: auto;
   line-height: 1;
-  color: var(--sn-solar);
+  color: #1D1D1F;
   font-variant-numeric: tabular-nums;
   text-align: right;
 }
@@ -1505,15 +1460,15 @@ a[href]:active {
   width: 100%;
   min-height: 64px;
   padding: 16px var(--space-4);
-  background: var(--sn-solar);
-  color: var(--sn-ink);
+  background: #FFFFFF;
+  color: #1D1D1F;
   border: 0;
-  border-radius: var(--radius-sharp);
+  border-radius: 9999px;
   font-family: var(--font-ui);
   font-size: 0.875rem;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.01em;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1523,15 +1478,15 @@ a[href]:active {
 }
 
 .cta-solar-slab:hover {
-  background: var(--sn-solar-ring);
-}
+  background: #FFFFFF;
+
+  color: #1D1D1F;}
 
 .cta-solar-slab:focus-visible {
   outline: 2px solid var(--sn-ink);
   outline-offset: -4px;
 }
 
-/* Live Status Feedback Bar */
 .status-banner {
   position: fixed;
   right: 24px;
@@ -1558,9 +1513,6 @@ a[href]:active {
   transform: translateY(0);
 }
 
-/* ==========================================================================
-   11. Academic Editorial Footer
-   ========================================================================== */
 .site-footer {
   border-top: 1px solid var(--sn-ink);
   background: var(--sn-white);
@@ -1595,11 +1547,7 @@ a[href]:active {
   color: var(--sn-muted);
 }
 
-/* ==========================================================================
-   12. Responsive Breakpoints (Tablet & Mobile Safe Down to 360px)
-   ========================================================================== */
-@media (max-width: 1120px) {
-  .masthead-inner {
+@media (max-width: 1120px) {.masthead-inner {
     padding: 8px var(--space-3);
   }
 
@@ -1616,7 +1564,7 @@ a[href]:active {
     min-height: auto;
     max-height: none;
     border-left: 0;
-    border-top: 1px solid var(--sn-ink);
+    border-top: 1px solid #E8E8EC;
     overflow: visible;
   }
 
@@ -1653,8 +1601,7 @@ a[href]:active {
   }
 }
 
-@media (max-width: 720px) {
-  .masthead-nav {
+@media (max-width: 720px) {.masthead-nav {
     display: none;
   }
 
@@ -1739,11 +1686,7 @@ a[href]:active {
   }
 }
 
-/* ==========================================================================
-   13. Reduced Motion & Print Stylesheet
-   ========================================================================== */
-@media (prefers-reduced-motion: reduce) {
-  *,
+@media (prefers-reduced-motion: reduce) {*,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
@@ -1752,8 +1695,7 @@ a[href]:active {
   }
 }
 
-@media print {
-  .masthead-actions,
+@media print {.masthead-actions,
   .masthead-nav,
   .scenario-bar,
   .cause-composer,
@@ -1773,11 +1715,230 @@ a[href]:active {
     position: static;
     max-height: none;
     border-left: 0;
-    border-top: 1px solid var(--sn-ink);
+    border-top: 1px solid #E8E8EC;
   }
 
   .fishbone-stage svg,
   .comparison-stage svg {
     min-width: 0;
   }
+}
+
+:root {
+  --sn-solar: #1D1D1F;
+  --sn-solar-ring: #EAEAEF;
+  --sn-white: #FFFFFF;
+  --sn-ink: #1D1D1F;
+  --sn-stone: #EFEFF2;
+  --sn-stone-soft: #F5F5F7;
+  --sn-hairline: #E8E8EC;
+  --sn-muted: #6E6E73;
+  --sn-dark-surface: #2C2C2E;
+  --sn-dark-border: #3A3A3C;
+  --sn-dark-muted: #A1A1A6;
+  --sn-destructive-light: #D92D20;
+  --sn-destructive-noir: #F87171;
+  --sn-status-active: #1D1D1F;
+  --sn-status-settled-light: #1D1D1F;
+  --sn-status-settled-noir: #FFFFFF;
+  --accent-primary: #1D1D1F;
+  --accent-ring: #EAEAEF;
+  --accent-on: #FFFFFF;
+  --font-display: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-ui: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --radius-sharp: 16px;
+  --radius-modal: 20px;
+  --radius-sheet-top: 24px 24px 0 0;
+  --radius-pill: 9999px;
+}
+
+html, body {
+  background: #FFFFFF;
+  color: #1D1D1F;
+  font-family: var(--font-ui);
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+::selection {
+  background: #1D1D1F;
+  color: #FFFFFF;
+}
+
+[data-surface="noir"],
+[class*="triband-slab"],
+[class*="summary-slab"],
+[class*="noir-header"],
+[class*="noir-rail"],
+[class*="noir-panel"],
+.triband-summary,
+.order-summary-slab,
+.bag-summary-slab,
+.checkout-slab {
+  --sn-solar: #FFFFFF;
+  --sn-solar-ring: #A1A1A6;
+  --accent-primary: #FFFFFF;
+  --sn-status-active: #FFFFFF;
+  --accent-on: #1D1D1F;
+  --surface-bg: #1D1D1F;
+  --surface-fg: #FFFFFF;
+  --surface-muted: #A1A1A6;
+  --surface-border: #3A3A3C;
+}
+
+[data-surface="noir"] [class*="summary-total"],
+[data-surface="noir"] [class*="posture-total"],
+[data-surface="noir"] [class*="slab-total"],
+[data-surface="noir"] [class*="settlement-total"],
+[data-surface="noir"] [class*="watch-delta"],
+[data-surface="noir"] [class*="risk-id"],
+[data-surface="noir"] .rem-id,
+[data-surface="noir"] .partition-kind,
+[data-surface="noir"] .summary-val--solar,
+[data-surface="noir"] .sn-pulse-highlight,
+[class*="triband-slab"] [class*="total"],
+[class*="summary-slab"] [class*="total"],
+[class*="settlement-slab"] [class*="total"],
+.settlement-total-value,
+.settlement-total-v,
+.settlement-total-v .num-sign,
+.summary-val--solar,
+.rem-id,
+.partition-kind,
+#summaryUrgentCount,
+.triband-summary span[style],
+.summary-slab .badge-urgent,
+.urgent-pill {
+  color: #FFFFFF !important;
+}
+
+.restock-btn,
+.sn-stamp.stamp-p1,
+.sn-edge-tag-ink,
+.chip-urgent,
+.status-urgent,
+.urgent-count,
+.badge-solar {
+  background: #1D1D1F !important;
+  color: #FFFFFF !important;
+  border-color: transparent !important;
+}
+
+[data-surface="noir"] .chip-urgent,
+[data-surface="noir"] .status-urgent,
+[data-surface="noir"] .urgent-count,
+.triband-slab span:not([class*="muted"]):not([class*="label"]) {
+  color: #FFFFFF;
+}
+
+.meta-sep {
+  color: #6E6E73 !important;
+}
+
+.sn-vertical-rl,
+[class*="vertical-tag"],
+[class*="edge-tag"],
+[class*="hero-tag"] {
+  writing-mode: horizontal-tb !important;
+  transform: none !important;
+  width: auto !important;
+  height: auto !important;
+  min-height: 28px !important;
+  border-radius: 9999px !important;
+  background: #F5F5F7 !important;
+  color: #1D1D1F !important;
+  border: none !important;
+  padding: 4px 12px !important;
+  letter-spacing: 0.02em !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+[class*="price-strip"],
+[class*="photo-price"],
+[class*="edge-price"] {
+  writing-mode: horizontal-tb !important;
+  transform: none !important;
+  width: auto !important;
+  height: auto !important;
+  top: 12px !important;
+  left: 12px !important;
+  right: auto !important;
+  bottom: auto !important;
+  border-radius: 9999px !important;
+  background: rgba(255, 255, 255, 0.94) !important;
+  color: #1D1D1F !important;
+  border: none !important;
+  padding: 4px 12px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.01em !important;
+}
+
+[class*="edition-stamp"],
+[class*="hero-edition"],
+.hero-meta-vertical {
+  position: static !important;
+  writing-mode: horizontal-tb !important;
+  transform: none !important;
+  margin-bottom: 12px !important;
+  display: inline-block !important;
+}
+
+[class*="solar-o"],
+.hero-spine,
+[class*="ring-decor"],
+[class*="decor-ring"],
+[class*="giant-ring"],
+[class*="hero-ring"],
+[class*="plate-ring"],
+[class*="bg-ring"],
+[class*="specimen-ring"],
+.sn-ring,
+.solar-ring,
+.ring-motif,
+.rings-backdrop {
+  display: none !important;
+}
+
+[data-surface="solar"],
+[data-surface="stone"] {
+  --surface-bg: #F5F5F7 !important;
+  --surface-fg: #1D1D1F !important;
+  --surface-muted: #6E6E73 !important;
+  --surface-border: #E8E8EC !important;
+  background-color: #F5F5F7 !important;
+  color: #1D1D1F !important;
+}
+
+.btn,
+[class*="btn-"],
+button[type="submit"] {
+  border-radius: 9999px;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+select,
+textarea {
+  border-radius: 12px;
+  border-color: #E8E8EC;
+  background-color: #F5F5F7;
+  color: #1D1D1F;
+}
+
+[data-surface="noir"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+[data-surface="noir"] select,
+[data-surface="noir"] textarea,
+.triband-slab input,
+.triband-slab select,
+.triband-slab textarea {
+  background-color: #2C2C2E;
+  border-color: #3A3A3C;
+  color: #FFFFFF;
+}
+
+img {
+  border-radius: 16px;
 }
