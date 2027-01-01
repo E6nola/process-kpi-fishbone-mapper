@@ -416,7 +416,7 @@
     const textStartY = spineY - ((headLines.length - 1) * 17) / 2 + 13;
 
     const headTextSvg = headLines.map((ln, idx) =>
-      `<text x="${headBoxX + headBoxW / 2}" y="${textStartY + idx * 18}" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="13" font-weight="600" fill="#1D1D1F">${esc(ln)}</text>`
+      `<text x="${headBoxX + headBoxW / 2}" y="${textStartY + idx * 18}" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF">${esc(ln)}</text>`
     ).join("");
 
     wrap.innerHTML = `
@@ -427,8 +427,8 @@
         <polygon points="${headX - 10},${spineY - 6} ${headX + 4},${spineY} ${headX - 10},${spineY + 6}" fill="#1D1D1F"/>
         ${ribsSvg}
         <rect x="${headBoxX}" y="${headBoxY}" width="${headBoxW}" height="${headBoxH}" fill="#1D1D1F" stroke="#1D1D1F" stroke-width="1.5"/>
-        <text x="${headBoxX + headBoxW / 2}" y="${headBoxY + 21}" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="10" font-weight="600" letter-spacing="1.8" fill="#1D1D1F">EFFECT</text>
-        <line x1="${headBoxX + 22}" y1="${headBoxY + 28}" x2="${headBoxX + headBoxW - 22}" y2="${headBoxY + 28}" stroke="#1D1D1F" stroke-width="1"/>
+        <text x="${headBoxX + headBoxW / 2}" y="${headBoxY + 21}" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="10" font-weight="600" letter-spacing="1.8" fill="#A1A1A6">EFFECT</text>
+        <line x1="${headBoxX + 22}" y1="${headBoxY + 28}" x2="${headBoxX + headBoxW - 22}" y2="${headBoxY + 28}" stroke="#3A3A3C" stroke-width="1"/>
         ${headTextSvg}
       </svg>
     `;
