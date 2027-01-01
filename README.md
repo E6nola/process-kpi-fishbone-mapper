@@ -25,7 +25,7 @@ The Fishbone diagram captures candidate root causes. Measured step durations in 
 ## Tech Stack
 
 - Vanilla HTML5, CSS3, ES6+ JavaScript (zero runtime dependencies)
-- High-contrast editorial broadsheet UI (`Bodoni Moda` + `Jost`, `#FFFFFF` / `#ECEEE9` / `#0A0A0A` / `#F8D028`) with inline architectural SVGs
+- High-contrast editorial broadsheet UI (`Newsreader` + `Plus Jakarta Sans`, `#FFFFFF` / `#ECEEE9` / `#0A0A0A` / `#1D1D1F`) with inline architectural SVGs
 
 ## Author
 
